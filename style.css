@@ -1,0 +1,360 @@
+:root {
+    --bg-color: #050510;
+    --primary-color: #00f3ff; /* Cyan */
+    --secondary-color: #bc13fe; /* Magenta */
+    --success-color: #00ff9d;
+    --warning-color: #ffaa00;
+    --text-color: #e0e0e0;
+    --hud-opacity: 0.8;
+    --scan-line-speed: 2s;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', 'Roboto', 'Courier New', monospace;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Background Grid Effect */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+    padding: 20px;
+}
+
+/* Header */
+.hud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--primary-color);
+    margin-bottom: 20px;
+    text-shadow: 0 0 5px var(--primary-color);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    letter-spacing: 2px;
+}
+
+.version {
+    font-size: 0.8rem;
+    color: var(--secondary-color);
+}
+
+.status-indicator {
+    font-size: 0.8rem;
+    color: var(--success-color);
+    border: 1px solid var(--success-color);
+    padding: 2px 8px;
+    border-radius: 2px;
+    box-shadow: 0 0 5px var(--success-color);
+    animation: blink 2s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Main Interface */
+.main-interface {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.camera-container, .preview-container {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: rgba(0, 20, 40, 0.5);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+video, img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* HUD Elements */
+.corner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 0 5px var(--primary-color);
+}
+
+.tl { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+.tr { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+.bl { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+.br { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+.instruction-text {
+    position: absolute;
+    bottom: 40px;
+    color: var(--primary-color);
+    background: rgba(0, 0, 0, 0.7);
+    padding: 5px 10px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    border: 1px solid var(--primary-color);
+}
+
+/* Scanner Animation */
+.scanner-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--success-color);
+    box-shadow: 0 0 10px var(--success-color);
+    animation: scan var(--scan-line-speed) linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes scan {
+    0% { top: 0%; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+
+/* Controls */
+.controls {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+#actionControls {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    justify-content: center;
+}
+
+.cyber-btn {
+    background: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    padding: 15px 30px;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 300px;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.cyber-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.2), transparent);
+    transition: 0.5s;
+}
+
+.cyber-btn:hover::before {
+    left: 100%;
+}
+
+.cyber-btn:hover {
+    background: rgba(0, 243, 255, 0.1);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+    text-shadow: 0 0 5px var(--primary-color);
+}
+
+.cyber-btn.secondary {
+    color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.cyber-btn.secondary:hover {
+    background: rgba(188, 19, 254, 0.1);
+    box-shadow: 0 0 15px rgba(188, 19, 254, 0.3);
+}
+
+.cyber-btn.success {
+    color: var(--bg-color);
+    background: var(--success-color);
+    border-color: var(--success-color);
+    font-weight: 900;
+}
+
+.cyber-btn.success:hover {
+    background: #00d484;
+    box-shadow: 0 0 20px var(--success-color);
+}
+
+.cyber-btn.warning {
+    color: var(--warning-color);
+    border-color: var(--warning-color);
+}
+
+/* CRT Scanline Effect Overlay */
+.scan-lines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.3;
+}
+
+/* --- New Shutter Button Styles --- */
+
+.shutter-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 400px;
+    padding: 0 20px;
+}
+
+.spacer {
+    width: 50px; /* Balance the upload button width */
+}
+
+/* Main Shutter Button */
+.shutter-btn {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.shutter-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 0 5px rgba(0, 243, 255, 0.5);
+}
+
+.shutter-inner {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(0, 243, 255, 0.2);
+    border: 2px solid var(--primary-color);
+    transition: all 0.2s;
+}
+
+.shutter-btn:hover .shutter-inner {
+    background: var(--primary-color);
+    box-shadow: 0 0 20px var(--primary-color);
+}
+
+.shutter-btn:active .shutter-inner {
+    width: 50px;
+    height: 50px;
+    background: #fff; /* Flash effect on press */
+}
+
+/* Secondary Icon Button (Upload) */
+.icon-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid var(--text-color);
+    color: var(--text-color);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s;
+    opacity: 0.7;
+}
+
+.icon-btn:hover {
+    opacity: 1;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+}
+
+.icon-btn.secondary {
+    border-color: var(--secondary-color);
+    color: var(--secondary-color);
+}
+
+.icon-btn.secondary:hover {
+    background: rgba(188, 19, 254, 0.1);
+    box-shadow: 0 0 15px rgba(188, 19, 254, 0.3);
+}
+
+.action-row {
+    margin-top: 10px;
+}
