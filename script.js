@@ -252,13 +252,39 @@ document.addEventListener('DOMContentLoaded', () => {
             
             return `
                 <div class="card account-card">
-                    <div class="acc-name">${acc.name}</div>
+                    <div class="account-card-header">
+                        <div class="acc-name">${acc.name}</div>
+                        <div class="acc-actions">
+                            <button class="acc-action-btn edit" onclick="editAccount('${acc.id}')" title="編輯"><i class="fas fa-edit"></i></button>
+                            <button class="acc-action-btn delete" onclick="deleteAccount('${acc.id}')" title="刪除"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
                     <div class="acc-val">${data.settings.currency}${current.toLocaleString()}</div>
                     <div class="trans-date" style="margin-top:10px">${acc.type.toUpperCase()}</div>
                 </div>
             `;
         }).join('');
     }
+
+    window.editAccount = (id) => {
+        const acc = data.accounts.find(a => a.id === id);
+        if (!acc) return;
+
+        document.getElementById('account-id').value = acc.id;
+        document.getElementById('acc-name').value = acc.name;
+        document.getElementById('acc-type').value = acc.type;
+        document.getElementById('acc-balance').value = acc.balance;
+
+        modalOverlay.classList.remove('hidden');
+        accountModal.classList.remove('hidden');
+    };
+
+    window.deleteAccount = (id) => {
+        if (!confirm('確定要刪除此帳戶嗎？這將會保留相關的交易紀錄，但可能導致顯示異常。')) return;
+        data.accounts = data.accounts.filter(a => a.id !== id);
+        saveData();
+        renderAccounts();
+    };
 
     function renderTransactions() {
         const historyList = document.getElementById('history-list');

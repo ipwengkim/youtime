@@ -197,18 +197,60 @@ h2, h3 {
 }
 
 .account-card {
-    cursor: pointer;
     transition: transform 0.2s;
+    position: relative;
 }
 
 .account-card:hover {
     transform: translateY(-3px);
 }
 
-.account-card .acc-name {
+.account-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 5px;
+}
+
+.acc-name {
     font-size: 0.9rem;
     color: var(--secondary-color);
-    margin-bottom: 5px;
+}
+
+.acc-actions {
+    display: flex;
+    gap: 8px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.account-card:hover .acc-actions {
+    opacity: 1;
+}
+
+.acc-action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.8rem;
+    padding: 2px;
+    transition: color 0.2s;
+}
+
+.acc-action-btn.edit {
+    color: var(--secondary-color);
+}
+
+.acc-action-btn.edit:hover {
+    color: var(--primary-color);
+}
+
+.acc-action-btn.delete {
+    color: #cccccc;
+}
+
+.acc-action-btn.delete:hover {
+    color: var(--accent-color);
 }
 
 .account-card .acc-val {
